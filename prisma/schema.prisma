@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+}
+
+enum UserRole {
+  MANAGER
+  EMPLOYEE
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  firstName    String
+  lastName     String
+  email        String      @unique
+  password     String
+  isConnected  Boolean     @default(false)
+  role         UserRole    @default(EMPLOYEE)
+  storeId      Int?
+  store        Store?      @relation(fields: [storeId], references: [id])
+  headOfficeId Int?
+  headOffice   HeadOffice? @relation(fields: [headOfficeId], references: [id])
+  sales        Sale[]
+}
+
+model HeadOffice {
+  id      Int     @id @default(autoincrement())
+  name    String
+  adresse String
+  users   User[]
+  store   Store[]
+}
+
+model Store {
+  id           Int         @id @default(autoincrement())
+  name         String
+  adresse      String
+  stock        Stock[]
+  sales        Sale[]
+  users        User[]
+  headOfficeId Int
+  headOffice   HeadOffice? @relation(fields: [headOfficeId], references: [id])
+}
+
+model Stock {
+  id        Int     @id @default(autoincrement())
+  quantity  Int
+  storeId   Int
+  productId Int     @unique
+  store     Store   @relation(fields: [storeId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@unique([storeId, productId])
+}
+
+model Sale {
+  id      Int        @id @default(autoincrement())
+  date    DateTime   @default(now())
+  userId  Int
+  total   Float
+  items   SaleItem[]
+  user    User       @relation(fields: [userId], references: [id])
+  return  Return?
+  payment Payment?
+  Store   Store      @relation(fields: [storeId], references: [id])
+  storeId Int
+}
+
+model SaleItem {
+  id         Int           @id @default(autoincrement())
+  saleId     Int
+  productId  Int
+  quantity   Int
+  price      Float
+  sale       Sale          @relation(fields: [saleId], references: [id])
+  product    Product       @relation(fields: [productId], references: [id])
+  returnItem ReturnedItem?
+}
+
+model Product {
+  id          Int        @id @default(autoincrement())
+  name        String
+  description String?
+  category    String?
+  price       Float
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @default(now()) @updatedAt
+  saleItems   SaleItem[]
+  stock       Stock[]
+
+  @@index([name])
+  @@index([category])
+}
+
+model Payment {
+  id     Int           @id @default(autoincrement())
+  saleId Int           @unique
+  amount Float
+  method PaymentMethod
+  sale   Sale          @relation(fields: [saleId], references: [id])
+}
+
+model Return {
+  id     Int            @id @default(autoincrement())
+  saleId Int            @unique
+  date   DateTime       @default(now())
+  items  ReturnedItem[]
+  sale   Sale           @relation(fields: [saleId], references: [id])
+}
+
+model ReturnedItem {
+  id         Int      @id @default(autoincrement())
+  saleItemId Int      @unique
+  quantity   Int
+  saleItem   SaleItem @relation(fields: [saleItemId], references: [id])
+  Return     Return?  @relation(fields: [returnId], references: [id])
+  returnId   Int?
+}
