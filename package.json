@@ -8,15 +8,20 @@
     "start": "next start",
     "lint": "next lint",
     "studio": "prisma studio",
-    "seed": "ts-node-dev --project tsconfig.seed.json prisma/seed.ts && ts-node-dev --project tsconfig.seed.json prisma/seedSale.ts",
-    "seed:store": "ts-node-dev --project tsconfig.seed.json prisma/seedStore.ts"
+    "seed": "ts-node-dev --project tsconfig.seed.json prisma/seed.ts",
+    "reset": "prisma migrate reset -f",
+    "generate": "prisma generate",
+    "push": "prisma db push"
+
   },
   "dependencies": {
     "@prisma/client": "^6.8.2",
+    "date-fns": "^4.1.0",
     "next": "15.3.2",
     "prisma": "^6.8.2",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -25,6 +30,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axios": "^1.9.0",
     "eslint": "^9.27.0",
     "eslint-config-next": "15.3.2",
     "tailwindcss": "^4.1.8",

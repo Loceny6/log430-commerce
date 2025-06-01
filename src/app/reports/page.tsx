@@ -1,7 +1,6 @@
 import { generateSalesReport } from '@/core/usecases/generateSalesReport'
-
 export default async function RapportPage() {
-    const { ventesParMagasin, produitsTop, stockRestant } = await generateSalesReport()
+    const { ventesParMagasin, produitsTop, products, stores, stockMap } = await generateSalesReport()
 
     return (
         <main className="p-6">
@@ -28,14 +27,31 @@ export default async function RapportPage() {
             </section>
 
             <section>
-                <h2 className="text-xl font-semibold mb-2">Stock restant</h2>
-                <ul className="list-disc pl-6">
-                    {stockRestant.map((s) => (
-                        <li key={`${s.storeId}-${s.productId}`}>
-                            {s.store.name} - {s.product.name} : {s.quantity} unités
-                        </li>
-                    ))}
-                </ul>
+                <h2 className="text-2xl font-semibold mb-2">Stock restant</h2>
+                {products.map((product) => (
+                    <section key={product.id}>
+                        <h2 className="text-lg font-semibold mb-2">{product.name}</h2>
+                        <table className="w-1/3 border border-gray-300 text-sm mb-10">
+                            <thead className="bg-gray-100">
+                            <tr className={"text-black"}>
+                                <th className="px-4 py-2 border-b border-r text-left">Magasin</th>
+                                <th className="px-4 py-2 border-b text-left">Quantité</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {stores.map((store) => {
+                                const quantity = stockMap[product.id]?.[store.id] ?? 0
+                                return (
+                                    <tr key={store.id}>
+                                        <td className="px-4 py-2 border-b border-r">{store.name}</td>
+                                        <td className="px-4 py-2 border-b">{quantity}</td>
+                                    </tr>
+                                )
+                            })}
+                            </tbody>
+                        </table>
+                    </section>
+                ))}
             </section>
         </main>
     )

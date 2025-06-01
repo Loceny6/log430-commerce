@@ -12,9 +12,22 @@ export async function generateSalesReport() {
         take: 5,
     })
 
-    const stockRestant = await prisma.stock.findMany({
+    const stocks = await prisma.stock.findMany({
         include: { product: true, store: true },
     })
+    const stores = await prisma.store.findMany({
+        where: { type: 'REGULAR' },
+        orderBy: { name: 'asc' },
+    })
+    const products = await prisma.product.findMany({ orderBy: { name: 'asc' } })
 
-    return { ventesParMagasin, produitsTop, stockRestant }
+    const stockMap: Record<number, Record<number, number>> = {}
+    for (const stock of stocks) {
+        if (!stockMap[stock.productId]) {
+            stockMap[stock.productId] = {}
+        }
+        stockMap[stock.productId][stock.storeId] = stock.quantity
+    }
+
+    return { ventesParMagasin, produitsTop, products,stores, stockMap }
 }
