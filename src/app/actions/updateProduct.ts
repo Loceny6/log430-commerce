@@ -1,0 +1,34 @@
+'use server';
+
+import { prisma } from '@/lib/prisma';
+
+type UpdateProductInput = {
+    productId: number;
+    name?: string;
+    price?: number;
+    description?: string;
+};
+
+export async function updateProduct({ productId, name, price, description }: UpdateProductInput) {
+    try {
+        const updatedProduct = await prisma.product.update({
+            where: { id: productId },
+            data: {
+                ...(name && { name }),
+                ...(price && { price }),
+                ...(description && { description }),
+            },
+        });
+
+        return {
+            success: true,
+            product: updatedProduct,
+        };
+    } catch (error: any) {
+        console.error('Erreur lors de la mise à jour du produit:', error);
+        return {
+            success: false,
+            error: error.message,
+        };
+    }
+}

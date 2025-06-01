@@ -1,0 +1,22 @@
+import { prisma } from '@/lib/prisma';
+import ProductEditForm from "@/app/components/ProductEditForm";
+
+type Props = {
+    params: {
+        id: string;
+    };
+};
+
+export default async function EditProductPage({ params }: Props) {
+    const product = await prisma.product.findUnique({
+        where: { id: Number(params.id) },
+    });
+
+    if (!product) return <div>Produit introuvable</div>;
+
+    return (
+        <div className="p-4">
+            <ProductEditForm initialProduct={product} />
+        </div>
+    );
+}
