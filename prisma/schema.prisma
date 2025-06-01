@@ -17,6 +17,17 @@ enum UserRole {
   EMPLOYEE
 }
 
+enum StoreType {
+  REGULAR
+  LOGISTICS
+}
+
+enum ReplenishmentStatus {
+  APPROVED
+  REJECTED
+  PENDING
+}
+
 model User {
   id           Int         @id @default(autoincrement())
   firstName    String
@@ -41,14 +52,16 @@ model HeadOffice {
 }
 
 model Store {
-  id           Int         @id @default(autoincrement())
+  id           Int                    @id @default(autoincrement())
   name         String
   adresse      String
+  type         StoreType              @default(REGULAR)
   stock        Stock[]
   sales        Sale[]
   users        User[]
   headOfficeId Int
-  headOffice   HeadOffice? @relation(fields: [headOfficeId], references: [id])
+  headOffice   HeadOffice?            @relation(fields: [headOfficeId], references: [id])
+  request      ReplenishmentRequest[]
 }
 
 model Stock {
@@ -87,18 +100,30 @@ model SaleItem {
 }
 
 model Product {
-  id          Int        @id @default(autoincrement())
+  id          Int                    @id @default(autoincrement())
   name        String
   description String?
   category    String?
   price       Float
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @default(now()) @updatedAt
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @default(now()) @updatedAt
   saleItems   SaleItem[]
   stock       Stock[]
+  request     ReplenishmentRequest[]
 
   @@index([name])
   @@index([category])
+}
+
+model ReplenishmentRequest {
+  id        Int                 @id @default(autoincrement())
+  productId Int
+  storeId   Int
+  quantity  Int
+  status    ReplenishmentStatus @default(PENDING)
+  createdAt DateTime            @default(now())
+  product   Product             @relation(fields: [productId], references: [id])
+  store     Store               @relation(fields: [storeId], references: [id])
 }
 
 model Payment {

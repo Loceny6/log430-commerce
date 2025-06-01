@@ -6,7 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "studio": "prisma studio",
+    "seed": "ts-node-dev --project tsconfig.seed.json prisma/seed.ts && ts-node-dev --project tsconfig.seed.json prisma/seedSale.ts",
+    "seed:store": "ts-node-dev --project tsconfig.seed.json prisma/seedStore.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.8.2",
@@ -24,7 +27,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9.27.0",
     "eslint-config-next": "15.3.2",
-    "tailwindcss": "^4",
+    "tailwindcss": "^4.1.8",
+    "ts-node-dev": "^2.0.0",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.33.0"
   }
