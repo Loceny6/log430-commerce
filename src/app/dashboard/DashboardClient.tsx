@@ -1,4 +1,5 @@
 'use client'
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useMemo } from 'react'
 import {
@@ -55,7 +56,7 @@ export default function DashboardClient({ stores }: Props) {
                 <thead>
                 <tr className="bg-gray-200 text-black">
                     <th className="border px-4 py-2 text-left">Magasin</th>
-                    <th className="border px-4 py-2 text-left">Chiffre d'affaires</th>
+                    <th className="border px-4 py-2 text-left">{"Chiffre d'affaires"}</th>
                     <th className="border px-4 py-2 text-left">Ruptures de stock</th>
                     <th className="border px-4 py-2 text-left">Surstocks</th>
                 </tr>
