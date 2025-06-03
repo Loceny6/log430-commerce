@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import {logoutUser} from "@/core/services/loginUser";
+import {logoutUser} from "@/app/actions/loginUser";
 
 export default async function HomePage() {
     const cookieStore = await cookies()

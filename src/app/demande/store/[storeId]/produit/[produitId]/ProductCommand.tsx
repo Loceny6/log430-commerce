@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import requestReplenishment from "@/core/usecases/requestReplenishment"
+import createReplenishmentRequest from "@/app/actions/createReplenishmentRequest"
 import { useRouter } from 'next/navigation'
 
 type Props = {
@@ -15,7 +15,7 @@ export default function CommandeClient({ store, product }: Props) {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         try {
-            await requestReplenishment(product.id, quantity)
+            await createReplenishmentRequest(product.id, quantity)
             setSuccess(true)
             setTimeout(() => {
                 router.push('/')
