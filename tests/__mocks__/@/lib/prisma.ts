@@ -7,5 +7,7 @@ export const prisma = {
     },
     replenishmentRequest: {
         create: jest.fn(),
-    },
+        findUnique: jest.fn(),
+        update: jest.fn(),
+    }
 };

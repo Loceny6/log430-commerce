@@ -1,5 +1,3 @@
-import {cookies} from "next/headers";
-
 jest.mock("@/lib/prisma");
 
 jest.mock('next/headers', () => ({
@@ -10,7 +8,6 @@ jest.mock('next/headers', () => ({
 
 import { prisma } from "@/lib/prisma";
 import { createReplenishmentRequest } from "@/app/actions/createReplenishmentRequest";
-console.log("Mocked cookies:", cookies());
 
 describe("createReplenishmentRequest", () => {
     const mockProduct = { id: 1, name: "Produit A", price: 10 };
