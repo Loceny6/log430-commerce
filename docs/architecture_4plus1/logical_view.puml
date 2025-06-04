@@ -49,7 +49,7 @@ Store -- HeadOffice : dépend de >
 Store "1" -- "1..*" Stock : possède >
 Store "1"-- "0..*" ReplenishmentRequest : envoie >
 
-ReplenishmentRequest "0..*"--"1"Product : demande pour >
+ReplenishmentRequest "0..*"--"1"Product : pour >
 
 Product "1"--"1..*" Stock : a >
 
