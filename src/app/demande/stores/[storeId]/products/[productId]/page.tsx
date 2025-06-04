@@ -1,4 +1,3 @@
-// /app/demande/store/[storeId]/product/[productId]/page.tsx
 import { prisma } from '@/lib/prisma'
 import CommandeClient from './ProductCommand'
 import {notFound} from "next/navigation";
@@ -6,15 +5,14 @@ import {notFound} from "next/navigation";
 type Props = {
     params: {
         storeId: string
-        produitId: string
+        productId: string
     }
 }
 
 export default async function CommandePage({ params }: Props) {
+    console.log(params)
     const storeId = parseInt(params.storeId)
-    const productId = parseInt(params.produitId)
-    console.log(productId, storeId)
-
+    const productId = parseInt(params.productId)
     if (isNaN(storeId) || isNaN(productId)) return notFound()
 
     const store = await prisma.store.findUnique({ where: { id: storeId } })

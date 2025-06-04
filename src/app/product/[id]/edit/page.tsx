@@ -8,6 +8,8 @@ type Props = {
 };
 
 export default async function EditProductPage({ params }: Props) {
+    console.log(params)
+
     const product = await prisma.product.findUnique({
         where: { id: Number(params.id) },
     });

@@ -1,13 +1,9 @@
 import { consultStoreStocks } from '@/core/usecases/consultStocks'
 import { notFound } from 'next/navigation'
 
-type Props = {
-    params: { storeId: string }
-}
 
-export default async function StockProduitPage({ params }: Props) {
-    const storeId = parseInt(params.storeId)
-    const { store, stocks } = await consultStoreStocks(storeId)
+export default async function StockProduitPage() {
+    const { store, stocks } = await consultStoreStocks()
 
     if (!stocks) return notFound()
 

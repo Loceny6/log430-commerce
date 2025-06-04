@@ -45,7 +45,7 @@ export default async function StockParProduitPage() {
                             <td className=" py-2 border-b text-center">
                                 <div className="flex items-center justify-between">
                                     <Link
-                                        href={`/demande/store/${storeId}/produit/${stock.product.id}`}
+                                        href={`/demande/stores/${storeId}/products/${stock.product.id}`}
                                         className="inline-block bg-green-600 text-white px-3 py-1 text-center rounded hover:bg-green-700 text-sm w-40 mx-5"
                                     >
                                         Faire une commande

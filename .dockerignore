@@ -1,0 +1,13 @@
+node_modules
+tests
+.idea
+eslint.config.mjs
+.github
+.next
+Dockerfile
+.dockerignore
+.env*
+*.log
+
+
+
