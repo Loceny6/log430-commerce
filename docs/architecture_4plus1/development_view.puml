@@ -1,0 +1,39 @@
+@startuml
+package "app" {
+    [page.tsx] as p1
+    [layout.tsx]
+    [globals.css]
+  package "store/[storeId]/stocks" {
+    [page.tsx] as p2
+  }
+
+  package "dashboard" {
+    [page.tsx] as p3
+    [DashboardClient.tsx]
+  }
+package "actions" {
+  [updateProduct.ts]
+  [createReplenishmentRequest.ts]
+}
+}
+
+package "lib" {
+  [prisma.ts]
+}
+
+package "components" {
+  [ProductEditForm.tsx]
+}
+
+package "tests" {
+    package "__mocks__" {
+    [prisma.ts] as prismaTest
+    }
+  ['*.test.ts]
+}
+
+package "prisma" {
+    [schema.prisma]
+    [seed.ts]
+}
+@enduml

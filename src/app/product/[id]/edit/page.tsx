@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import ProductEditForm from "@/app/components/ProductEditForm";
+import ProductEditForm from "@/components/ProductEditForm";
 
 type Props = {
     params: {

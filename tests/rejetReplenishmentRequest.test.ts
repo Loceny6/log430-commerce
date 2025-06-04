@@ -1,4 +1,4 @@
-import { rejectRequest } from "@/app/actions/handleRequest";
+import { rejectRequest } from "@/actions/handleRequest";
 import { prisma } from "@/lib/prisma";
 jest.mock("@/lib/prisma");
 

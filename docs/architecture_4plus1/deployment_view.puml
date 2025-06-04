@@ -1,0 +1,20 @@
+@startuml
+actor User
+node "Client Web\n(Navigateur)" as client {
+  component "React UI"
+}
+
+node "Serveur Next.js" {
+  component "App Next.js"
+  component "Prisma"
+}
+
+node "Conteneur PostgreSQL" {
+  database "Base de données"
+}
+
+User --> "React UI": HTTP
+"React UI" --> "App Next.js": HTTP 3000
+"App Next.js" ..> "Prisma"
+"Prisma" --> "Base de données": Prisma (TCP 5432)
+@enduml

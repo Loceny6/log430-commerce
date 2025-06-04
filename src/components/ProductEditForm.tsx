@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { updateProduct } from '@/app/actions/updateProduct';
+import { updateProduct } from '@/actions/updateProduct';
 import { useRouter } from 'next/navigation';
 
 type Props = {

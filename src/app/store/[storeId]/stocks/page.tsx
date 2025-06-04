@@ -1,4 +1,4 @@
-import { consultStoreStocks } from '@/core/usecases/consultStocks'
+import { consultStoreStocks } from '@/actions/consultStocks'
 import { notFound } from 'next/navigation'
 
 

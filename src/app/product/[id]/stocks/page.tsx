@@ -1,4 +1,4 @@
-import {consultProductStock} from '@/core/usecases/consultStocks'
+import {consultProductStock} from '@/actions/consultStocks'
 import {notFound} from 'next/navigation'
 
 type Props = {

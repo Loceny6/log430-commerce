@@ -1,10 +1,10 @@
 
 jest.mock("@/lib/prisma");
-jest.mock("@/app/actions/replenishStore");
+jest.mock("@/actions/replenishStore");
 
-import { acceptRequest } from "@/app/actions/handleRequest";
+import { acceptRequest } from "@/actions/handleRequest";
 import { prisma } from "@/lib/prisma";
-import * as stockModule from "@/app/actions/replenishStore";
+import * as stockModule from "@/actions/replenishStore";
 
 describe("acceptRequest", () => {
     const mockRequest = {

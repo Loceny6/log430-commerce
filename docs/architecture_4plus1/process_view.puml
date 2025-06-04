@@ -1,0 +1,15 @@
+@startuml
+hide empty members
+Skinparam Style strictuml
+actor Utilisateur
+participant "Interface React (Client)" as React
+participant "Page Next.js Server Component" as Page
+participant "Action Server (ex: acceptRequest)" as Action
+
+Utilisateur -> React: clique sur "Valider"
+React -> Page: chargement page via SSR
+Page -> Action: appel server action
+
+Action --> Page: retourne nouveau state
+Page --> React: re-render UI
+@enduml

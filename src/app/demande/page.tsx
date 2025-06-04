@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import ReplenishmentRequestsTable from '@/app/components/ReplenishmentRequestsTable';
+import ReplenishmentRequestsTable from '@/components/ReplenishmentRequestsTable';
 
 export default async function ReplenishmentRequestsPage() {
     const requests = await prisma.replenishmentRequest.findMany({

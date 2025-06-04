@@ -7,7 +7,7 @@ jest.mock('next/headers', () => ({
 }));
 
 import { prisma } from "@/lib/prisma";
-import { createReplenishmentRequest } from "@/app/actions/createReplenishmentRequest";
+import { createReplenishmentRequest } from "@/actions/createReplenishmentRequest";
 
 describe("createReplenishmentRequest", () => {
     const mockProduct = { id: 1, name: "Produit A", price: 10 };

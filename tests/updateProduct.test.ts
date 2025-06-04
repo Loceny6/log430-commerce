@@ -1,6 +1,6 @@
 jest.mock("@/lib/prisma");
 
-import { updateProduct } from "@/app/actions/updateProduct";
+import { updateProduct } from "@/actions/updateProduct";
 import { prisma } from "@/lib/prisma";
 
 describe("updateProduct", () => {

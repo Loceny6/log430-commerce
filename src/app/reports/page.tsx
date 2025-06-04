@@ -1,4 +1,4 @@
-import { generateSalesReport } from '@/core/usecases/generateSalesReport'
+import { generateSalesReport } from '@/actions/generateSalesReport'
 export default async function RapportPage() {
     const { ventesParMagasin, produitsTop, products, stores, stockMap } = await generateSalesReport()
 

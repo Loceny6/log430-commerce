@@ -1,7 +1,7 @@
 'use client'
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import {loginUser} from "@/app/actions/loginUser";
+import {loginUser} from "@/actions/loginUser";
 
 export default function LoginPage() {
     const [email, setEmail] = useState('')
