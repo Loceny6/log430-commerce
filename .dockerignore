@@ -1,6 +1,8 @@
 node_modules
 tests
 .idea
+docs
+.git
 eslint.config.mjs
 .github
 .next

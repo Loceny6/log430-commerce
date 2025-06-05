@@ -47,7 +47,7 @@ User "1..*"--"1" HeadOffice : travaille pour >
 
 Store -- HeadOffice : dépend de >
 Store "1" -- "1..*" Stock : possède >
-Store "1"-- "0..*" ReplenishmentRequest : envoie >
+Store "1"-u- "0..*" ReplenishmentRequest : envoie >
 
 ReplenishmentRequest "0..*"--"1"Product : pour >
 

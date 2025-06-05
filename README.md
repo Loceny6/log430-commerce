@@ -1,36 +1,196 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Système de gestion de produit multi-stores
 
-## Getting Started
+Ce projet est un système de **Point de Vente (POS)** développé avec TypeScript, Prisma ORM, PostgreSQL et une interface en ligne de commande (CLI). Il permet de gérer les ventes de produits, les retours, la consultation de stock et l'authentification des caissiers.
 
-First, run the development server:
+---
+
+## Structure du projet
+
+```text
+log430-pos/
+├── .github/                    # Workflows GitHub Actions (CI/CD)
+│   └── workflows/
+├── docs/                       # Tests unitaires Jest
+│   ├── adr/                    # Fonctions utilitaires
+│   └── architecture_4plus1/    # Diagramme UML (4+1)
+├── prisma/                     # Schéma et migrations Prisma
+├── public/                     # Pour tout ce qui est static (image, logo, etc.)
+├── src/                        # Code source principal
+│   ├── actions/                # Menus CLI (interface utilisateur)
+│   ├── app/                    # les pages routes APP (Next.js)
+│   ├── components/             # les composants réutilisables
+│   └── lib/                    # Fichiers utilitaires (Prisma)
+├── tests/                      # Tests unitaires avec Jest
+│   └── __mocks__/              # les mocks
+├── .env                        # Variables d’environnement
+├── docker-compose.yml          # Configuration Docker multi-services
+├── Dockerfile                  # Image Docker pour l'application
+├── docker-entrypoint.sh        # Script de démarrage (Docker)
+├── package.json                # Dépendances et scripts du projet
+├── tsconfig.json               # Configuration TypeScript
+├── jest.config.ts              # Configuration Jest pour les tests
+├── postcss.config.mjs          # Configuration pour la transformation CSS (Tailwindcss)
+└── README.md                   # Documentation du projet
+
+```
+
+---
+
+## Modèles de données (Prisma)
+
+L'application repose sur les modèles suivants définis avec Prisma :
+
+| Modèle                 | Description                                                                                          |
+|------------------------|------------------------------------------------------------------------------------------------------|
+| `HeadOffice`           | Maison mère associé à des magasin et des utilisateurs (employée, gestionnaire).                      |
+| `Store`                | Magasin physique associé à des produits, ventes et utilisateurs.                                     |
+| `StoreType`            | Enumération : `REGULAR`, `LOGISTICS`.                                                                |                         |
+| `User`                 | Représente un utilisateur (employé, responsable, admin maison mère).                                 |
+| `UserRole`             | Enumération : `EMPLOYEE`, `MANAGER`.                                                                 |
+| `Product`              | Représente un article avec nom, description, prix et catégorie.                                      |
+| `Stock`                | Quantité d’un produit dans un magasin.                                                               |
+| `Sale`                 | Vente associée à un magasin et un employé, contenant des produits vendus.                            |
+| `SaleItem`             | Articles vendus, associés à une vente et un produit.                                                 |
+| `Payment`              | Associé à une `Sale`. Contient le montant payé, la devise et la méthode de paiement.                 |
+| `PaymentMethod`        | Enumération : `CASH`, `CARD`.                                                                        |
+| `Return`               | Retour de vente, associé à une `Sale`, avec une raison et une date.                                  |
+| `ReturnedItem`         | Table de jonction entre `Return` et `SaleItem`, indiquant les articles retournés et leurs quantités. |
+| `ReplenishmentRequest` | Demande de réapprovisionnement envoyée au centre logistique.                                         |
+
+---
+
+## Pour démarrer le projet
+1. Cloner le dépôt Git du projet
+
+````bash
+git clone https://github.com/Loceny6/log430-commerce.git
+````
+2. Se placer à la racine du projet
+```bash
+cd log430-commerce
+```
+3. Installer les dépendances
+````bash
+npm install
+````
+4. Créer un fichier `.env` en vous basant sur le fichier `.env.example`
+````text
+DB_NAME="db_name"
+DB_USER="db_username"
+DB_PASSWORD="db_password"
+DATABASE_URL="postgresql://db_username:db_password@localhost:5432/db_name?schema=public"
+````
+5. Générer le client prisma
+```bash
+npm run generate
+``` 
+6. Appliquer le schéma Prisma à la base
+
+```bash
+npx prisma migrate dev --name init
+
+```
+7. (Optionnel) Peupler la base avec les produits (de l’API FakeStore) et les caissiers prédéfinis
+
+```bash
+npm run seed
+```
+---
+
+## Fonctionnalités (use cases) disponibles via l'interface web
+
+1. Se connecter à un compte
+2. Générer un rapport consolidé des ventes
+3. Consulter le stock central et déclencher un réapprovisionnement
+4. Visualiser les performances de magasins dans un tableau de bord
+5. Mettre à jour les produits depuis la maison mère
+6. Approvisionnement un magasin depuis la maison mère
+
+
+---
+## Lancement de l'application
+Il existe deux façons de lancer l'application
+### 1. Lancement en developpement
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Lancement avec Docker Compose
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Démarrer les services :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker compose up --build -d
+```
+Arrêter les services et supprimer les containers
 
-## Learn More
+```bash
+docker compose down
+```
+> Pour tous les types de lancement, l'application sera accessible via l'adresse : http://localhost:3000
+---
+## Tests
 
-To learn more about Next.js, take a look at the following resources:
+Les tests sont implémentés à l’aide de **[Jest](https://jestjs.io/)** pour valider les services et la logique métier indépendamment de l’interface Web.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Lancer le test
+```bash
+npm test
+```
+---
+## Analyse de code avec ESLint
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+ESLint est inclus dans le projet via next lint.
 
-## Deploy on Vercel
+Pour lancer une analyse :
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Intégration et déploiement continu (CI/CD)
+
+Un fichier de configuration du pipeline (`ci_cd.yml`) se trouve dans `.github/workflows/`.
+Le workflow est déclenché à chaque `push` ou `pull request` sur la branche `main`.
+
+Le pipeline effectue les étapes suivantes :
+
+* Lint du code
+* Tests unitaires
+* Build de l'image Docker
+* Publication automatique sur Docker Hub
+
+Assurez-vous d'avoir configuré vos identifiants Docker Hub dans GitHub secrets:
+
+* `DOCKER_USERNAME`
+* `DOCKER_PASSWORD`
+
+
+#### image des résultats d'exécution du pipeline
+  ![alt text](/public/workflow_success_image.png)
+
+#### Bonnes pratiques Docker
+
+Veillez à inclure un fichier `.dockerignore` à la racine pour optimiser la taille de l'image Docker.
+Voici un exemple recommandé :
+
+```
+node_modules
+tests
+.idea
+docs
+eslint.config.mjs
+.github
+.next
+Dockerfile
+.dockerignore
+.env*
+*.log
+.git
+```
+
+Cela évite de copier des fichiers inutiles dans l'image Docker finale (pour la production) afin de réduire la taille de l’image.
+
