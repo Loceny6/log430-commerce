@@ -63,7 +63,7 @@ L'application repose sur les modèles suivants définis avec Prisma :
 1. Cloner le dépôt Git du projet
 
 ````bash
-git clone https://github.com/Loceny6/log430-commerce.git
+git clone https://github.com/Loceny6/log430-ecommerce.git
 ````
 2. Se placer à la racine du projet
 ```bash
