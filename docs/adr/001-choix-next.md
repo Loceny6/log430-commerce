@@ -21,26 +21,51 @@ Le framework choisi doit permettre :
 
 ## DECISION
 
-j'ai décidé d’utiliser **Next.js 15 (App Router)** comme framework principal. 
+Le système sera développé avec Next.js, qui offre à la fois :
+
+- Le rendu côté serveur (SSR) pour les pages React
+
+- Des routes API intégrées
+
+- Une structure monolithique simple à déployer
 
 ---
 
 ## CONSEQUENCE
 
-- Le projet sera structuré autour de `app/`, `actions/`, `components/`, `lib/` dans `src/`.
-- Les composants serveur et client seront distincts (`"use client"`) pour les clients et (`"use server"`) coté serveur.
-- Déploiement possible sur Vercel, Railway, Docker.
-- Toute la logique est centralisée dans un seul repo (mono-repo type).
+* Le projet est structuré selon une convention modulaire avec les dossiers suivants dans src/ :
+
+    - ``app/ pour`` les pages et routes (Next.js App Router)
+
+    - ``components/`` pour les composants UI réutilisables
+
+    - ``actions/`` pour les fonctions serveur exposées ou appelées depuis les routes
+
+    - ``lib/`` pour les fonctions partagées et l’accès aux données (prisma.ts)
+
+* Les composants sont clairement séparés :
+
+    - use client pour les composants interactifs côté client
+
+    - use server pour les fonctions serveur ou les actions côté backend
+
+* Le projet est déployable facilement sur des plateformes modernes comme Vercel, Railway, ou via Docker.
+
+* L’ensemble du code est regroupé dans un mono-repo, simplifiant le développement, la maintenance et le CI/CD.
 
 ---
 
 ## COMPLIANCE
 
-- Respect des pratiques recommandées par la documentation officielle Next.js.
-- Séparation des responsabilités maintenue : UI (`components/`), logique serveur (`actions/`), données (`lib/prisma.ts`).
-- Utilisation de TypeScript dans l’ensemble du code.
-- Mise en place de tests avec Jest.
-- Préparation à l’internationalisation et à l’accessibilité.
+* La structure suit les recommandations officielles de Next.js 13+ (App Router).
+
+* Le code applique une séparation des responsabilités claire :
+
+    - UI dans ``components/`` et ``app/``, logique serveur dans ``actions/``, accès BD dans ``lib/``.
+
+* Utilisation systématique de TypeScript pour le typage statique et la robustesse.
+
+* Des tests unitaires sont mis en place avec Jest pour les services critiques.
 
 ---
 
