@@ -7,7 +7,7 @@ Ce projet est un système de **Point de Vente (POS)** développé avec TypeScrip
 ## Structure du projet
 
 ```text
-log430-pos/
+log430-commerce/
 ├── .github/                    # Workflows GitHub Actions (CI/CD)
 │   └── workflows/
 ├── docs/                       # Tests unitaires Jest
