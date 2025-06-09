@@ -57,7 +57,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t docker.io/${{ secrets.DOCKER_USERNAME }}/log430-pos:${{ env.IMAGE_TAG }} .
+          docker build -t docker.io/${{ secrets.DOCKER_USERNAME }}/log430-commerce:${{ env.IMAGE_TAG }} .
 
       - name: Login to Docker Hub
         run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
