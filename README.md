@@ -108,7 +108,7 @@ Il existe deux façons de lancer l'application
 * créer une base de données postgres avec docker
 ````bash
 docker run --name my_db -e POSTGRES_USER=db_username -e POSTGRES_PASSWORD=db_password -e POSTGRES_DB=db_name -p 5432:5432 -d postgres
-* ````
+````
 * Appliquer le schéma Prisma à la base de données
 
 ```bash
