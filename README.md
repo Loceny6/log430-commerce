@@ -1,6 +1,10 @@
 # Système de gestion de produit multi-stores
 
-Ce projet est un système de **Point de Vente (POS)** développé avec TypeScript, Prisma ORM, PostgreSQL et une interface en ligne de commande (CLI). Il permet de gérer les ventes de produits, les retours, la consultation de stock et l'authentification des caissiers.
+Ce projet est un système de gestion multi magasin développé avec :
+* Next.JS : Framework de développement d'application web full-stack
+* Prisma : ORM
+* TypeScript comme langage de programmation
+*  PostgreSQL comme base de données
 
 ---
 
@@ -84,17 +88,7 @@ DATABASE_URL="postgresql://db_username:db_password@localhost:5432/db_name?schema
 ```bash
 npm run generate
 ``` 
-6. Appliquer le schéma Prisma à la base
 
-```bash
-npx prisma migrate dev --name init
-
-```
-7. (Optionnel) Peupler la base avec les produits (de l’API FakeStore) et les caissiers prédéfinis
-
-```bash
-npm run seed
-```
 ---
 
 ## Fonctionnalités (use cases) disponibles via l'interface web
@@ -110,8 +104,23 @@ npm run seed
 ---
 ## Lancement de l'application
 Il existe deux façons de lancer l'application
-### 1. Lancement en developpement
+### 1. Lancement en développement
+* créer une base de données postgres avec docker
+````bash
+docker run --name my_db -e POSTGRES_USER=db_username -e POSTGRES_PASSWORD=db_password -e POSTGRES_DB=db_name -p 5432:5432 -d postgres
+* ````
+* Appliquer le schéma Prisma à la base de données
 
+```bash
+npm run push
+
+```
+* (Optionnel) Peupler la base de données avec les utilisateurs, produits, magasins, ect. fictifs
+
+```bash
+npm run seed
+```
+* Lancer l'application
 ```bash
 npm run dev
 ```
@@ -128,7 +137,7 @@ Arrêter les services et supprimer les containers
 ```bash
 docker compose down
 ```
-> Pour tous les types de lancement, l'application sera accessible via l'adresse : http://localhost:3000
+> Pour tous les types de lancement, l'application sera accessible via l'adresse : http://localhost:3000 ou http://ip_machine:3000
 ---
 ## Tests
 
