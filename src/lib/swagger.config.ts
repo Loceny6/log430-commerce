@@ -14,7 +14,7 @@ export const swaggerOptions: swaggerJsdoc.Options = {
             },
         ],
     },
-    apis: ['./docs/**/*.yaml'],
+    apis: ['./docs/swagger/**/*.yaml'],
 }
 
 export const swaggerSpec = swaggerJsdoc(swaggerOptions)

@@ -4,8 +4,8 @@ export function successResponse<T>(
     data: T,
     path: string,
     message = 'Succès',
+    pagination?: Pagination,
     status = 200,
-    pagination?: Pagination
 ): ApiResponseType<T> {
     return {
         status,

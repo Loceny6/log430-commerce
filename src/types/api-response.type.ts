@@ -9,10 +9,10 @@ export interface ApiResponseType<T> {
 }
 
 export interface Pagination {
-    totalRecord: number
+    totalItems: number
     totalPages: number
-    pageSize: number
+    itemsByPage: number
     currentPage: number
-    nextPage: number
-    previousPage: number
+    nextPage:  number | null
+    previousPage:  number | null
 }
