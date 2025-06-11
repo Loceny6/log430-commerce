@@ -55,7 +55,3 @@ paths:
                               type: integer
                             revenue:
                               type: number
-        '400':
-          description: Paramètres manquants ou invalides
-        '500':
-          description: Erreur serveur

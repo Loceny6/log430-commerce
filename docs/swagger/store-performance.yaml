@@ -5,7 +5,7 @@ info:
   description: Performances globales des magasins
 
 paths:
-  /api/stores/performance:
+  /api/v1/stores/performance:
     get:
       summary: Visualiser les performances globales des magasins
       description: Retourne une liste paginée avec les KPIs de chaque magasin (ventes, revenus, stock).

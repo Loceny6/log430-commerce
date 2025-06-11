@@ -14,13 +14,15 @@ app.use(cors({
     origin: 'http://localhost:3000', // autorise les appels depuis le frontend
 }))
 app.use(express.json())
-// Swagger
-app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 
-//les autres routes
 app.use('/api/v1', (req: Request, res: Response, next: NextFunction) => {
     authenticateToken(req, res, next)
 })
+
+// Swagger
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
+
+//les autres routes
 app.use('/api/v1/reports', reportsRoutes)
 app.use('/api/v1/stores', storeRoutes)
 app.use('/api/v1/products', productRoutes)
