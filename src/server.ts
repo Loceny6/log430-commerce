@@ -23,3 +23,4 @@ app.use('/api/v1/products', productRoutes)
 app.listen(port, () => {
     console.log(`API backend running at http://localhost:${port}`)
 })
+export default app
