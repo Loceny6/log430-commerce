@@ -1,5 +1,5 @@
 import {Request, Response} from 'express'
-import {getStockByStoreId} from '@/lib/services/stock.service'
+import {getStoreStockByStoreId, getStorePerformances, countStores} from '@/lib/services/store.service'
 import {successResponse, errorResponse} from '../lib/utils/api-response.utils'
 import {buildPaginationMeta} from "@/lib/utils/pagination.ts";
 
@@ -16,7 +16,7 @@ export async function getStoreStock(req: Request, res: Response) {
     }
 
     try {
-        const {totalItems, data} = await getStockByStoreId(storeId, skip, itemsByPage)
+        const {totalItems, data} = await getStoreStockByStoreId(storeId, skip, itemsByPage)
         if (!data.length) {
             return res.status(404).json(errorResponse(path, 'Aucun stock trouvé pour ce magasin.', 404))
         }
@@ -29,5 +29,27 @@ export async function getStoreStock(req: Request, res: Response) {
             message: 'Erreur serveur',
             error: error.message,
         })
+    }
+}
+
+export async function getStoresPerformance(req: Request, res: Response) {
+    const currentPage = parseInt(req.query.page as string) || 1
+    const itemsByPage = parseInt(req.query.size as string) || 10
+    const skip = (currentPage - 1) * itemsByPage
+    const path = req.originalUrl
+
+    try {
+        const [totalItems, performances] = await Promise.all([
+            countStores(),
+            getStorePerformances(skip, itemsByPage),
+        ])
+
+
+        const pagination = buildPaginationMeta(currentPage, itemsByPage, totalItems)
+        return res.status(200).json(
+            successResponse(performances, path, 'Performances récupérées', pagination),
+        )
+    } catch (err: any) {
+        return res.status(500).json(errorResponse(path, 'Erreur serveur', 500, err.message))
     }
 }

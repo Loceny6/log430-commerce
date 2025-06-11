@@ -1,4 +1,3 @@
-// lib/services/report.service.ts
 import { prisma } from '@/lib/prisma.ts'
 
 export async function generateSalesReport(start: Date, end: Date) {

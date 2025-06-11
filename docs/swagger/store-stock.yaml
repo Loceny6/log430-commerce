@@ -5,7 +5,7 @@ info:
   description: Documentation Swagger pour la consultation du stock d’un magasin spécifique
 
 paths:
-  /api/V1/stores/{storeId}/stock:
+  /api/v1/stores/{storeId}/stock:
     get:
       summary: Consulter le stock d’un magasin
       description: Retourne la liste paginée des produits en stock pour un magasin donné.

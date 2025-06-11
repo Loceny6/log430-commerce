@@ -1,3 +1,8 @@
+openapi: 3.0.0
+info:
+  title: API Multi-Magasins
+  version: 1.0.0
+  description: Rapport consolidés des ventes
 paths:
   /api/v1/reports/sales:
     get:

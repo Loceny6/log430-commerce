@@ -3,7 +3,7 @@ import cors from 'cors'
 import swaggerUi from 'swagger-ui-express'
 import { swaggerSpec } from '@/lib/swagger.config'
 import reportsRoutes from '@/routes/reports.routes'
-import stockRoutes from '@/routes/stock.routes'
+import storeRoutes from '@/routes/stores.routes.ts'
 const port = 5000
 const app = express()
 
@@ -16,7 +16,7 @@ app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 
 //les autres routes
 app.use('/api/v1/reports', reportsRoutes)
-app.use('/api/v1/stores', stockRoutes)
+app.use('/api/v1/stores', storeRoutes)
 
 app.listen(port, () => {
     console.log(`API backend running at http://localhost:${port}`)
