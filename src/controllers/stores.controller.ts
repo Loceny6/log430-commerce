@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {Request, Response} from 'express'
 import {getStoreStockByStoreId, getStorePerformances, countStores} from '@/lib/services/store.service'
 import {successResponse, errorResponse} from '../lib/utils/api-response.utils'

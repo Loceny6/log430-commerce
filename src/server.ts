@@ -4,6 +4,7 @@ import swaggerUi from 'swagger-ui-express'
 import { swaggerSpec } from '@/lib/swagger.config'
 import reportsRoutes from '@/routes/reports.routes'
 import storeRoutes from '@/routes/stores.routes.ts'
+import productRoutes from './routes/products.routes'
 const port = 5000
 const app = express()
 
@@ -17,6 +18,7 @@ app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 //les autres routes
 app.use('/api/v1/reports', reportsRoutes)
 app.use('/api/v1/stores', storeRoutes)
+app.use('/api/v1/products', productRoutes)
 
 app.listen(port, () => {
     console.log(`API backend running at http://localhost:${port}`)

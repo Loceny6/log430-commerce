@@ -42,19 +42,19 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: './components.yaml#/components/schemas/ErrorResponse'
         '404':
           description: Aucun stock trouvé
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: './components.yaml#/components/schemas/ErrorResponse'
         '500':
           description: Erreur serveur
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: './components.yaml#/components/schemas/ErrorResponse'
 
 components:
   schemas:
@@ -72,7 +72,7 @@ components:
           items:
             $ref: '#/components/schemas/StockItem'
         pagination:
-          $ref: '#/components/schemas/Pagination'
+          $ref: './components.yaml#/components/schemas/Pagination'
         timestamp:
           type: string
           format: date-time
@@ -96,36 +96,3 @@ components:
               type: string
         quantity:
           type: integer
-
-    Pagination:
-      type: object
-      properties:
-        page:
-          type: integer
-        size:
-          type: integer
-        totalItems:
-          type: integer
-        totalPages:
-          type: integer
-        previousPage:
-          type: integer
-          nullable: true
-        nextPage:
-          type: integer
-          nullable: true
-
-    ErrorResponse:
-      type: object
-      properties:
-        status:
-          type: integer
-        message:
-          type: string
-        error:
-          type: string
-        timestamp:
-          type: string
-          format: date-time
-        path:
-          type: string

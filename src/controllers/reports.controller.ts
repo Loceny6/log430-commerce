@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {Request, Response} from 'express'
 import {generateSalesReport} from '@/lib/services/report.service'
 import {successResponse, errorResponse} from '@/lib/utils/api-response.utils'
