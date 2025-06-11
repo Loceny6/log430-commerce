@@ -62,3 +62,35 @@ describe('UC2 - Stock d’un magasin', () => {
         expect(res.body.error).toMatch(/DB error/)
     })
 })
+
+describe('UC3 - Performances globales des magasins', () => {
+    it('retourne les performances paginées avec succès', async () => {
+        mockedService.getStorePerformances.mockResolvedValue([
+            {
+                storeId: 1,
+                storeName: 'Magasin A',
+                totalSales: 10,
+                totalRevenue: 2500,
+                totalStock: 180
+            }
+        ])
+        mockedService.countStores.mockResolvedValue(1)
+
+        const res = await request(app).get('/api/v1/stores/performance?page=1&size=10')
+
+        expect(res.status).toBe(200)
+        expect(res.body.data[0].storeName).toBe('Magasin A')
+        expect(res.body.pagination.totalItems).toBe(1)
+        expect(res.body.pagination.currentPage).toBe(1)
+    })
+
+    it('retourne une erreur 500 si le service échoue', async () => {
+        mockedService.getStorePerformances.mockRejectedValue(new Error('DB error'))
+        mockedService.countStores.mockResolvedValue(0)
+
+        const res = await request(app).get('/api/v1/stores/performance?page=1&size=10')
+
+        expect(res.status).toBe(500)
+        expect(res.body.error).toMatch(/DB error/i)
+    })
+})
