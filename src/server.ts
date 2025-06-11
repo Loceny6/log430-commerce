@@ -1,10 +1,12 @@
-import express from 'express'
+import express, {Request, Response, NextFunction} from 'express'
 import cors from 'cors'
 import swaggerUi from 'swagger-ui-express'
-import { swaggerSpec } from '@/lib/swagger.config'
+import {swaggerSpec} from '@/lib/swagger.config'
 import reportsRoutes from '@/routes/reports.routes'
 import storeRoutes from '@/routes/stores.routes.ts'
 import productRoutes from './routes/products.routes'
+import authenticateToken from "@/middlewares/auth.middleware.ts";
+
 const port = 5000
 const app = express()
 
@@ -16,6 +18,9 @@ app.use(express.json())
 app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 
 //les autres routes
+app.use('/api/v1', (req: Request, res: Response, next: NextFunction) => {
+    authenticateToken(req, res, next)
+})
 app.use('/api/v1/reports', reportsRoutes)
 app.use('/api/v1/stores', storeRoutes)
 app.use('/api/v1/products', productRoutes)
