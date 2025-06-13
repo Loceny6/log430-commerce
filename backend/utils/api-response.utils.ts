@@ -1,4 +1,4 @@
-import { ApiResponseType, Pagination } from '@/types/api-response.type'
+import { ApiResponseType, Pagination } from '../types/api-response.type'
 
 export function successResponse<T>(
     data: T,

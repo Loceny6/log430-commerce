@@ -1,4 +1,4 @@
-import { consultStoreStocks } from '@/actions/consultStocks'
+import { consultStoreStocks } from '@/actions/consultStocks.ts'
 import { notFound } from 'next/navigation'
 
 

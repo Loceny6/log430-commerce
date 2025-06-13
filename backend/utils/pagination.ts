@@ -1,4 +1,4 @@
-import {Pagination} from "@/types/api-response.type.ts";
+import {Pagination} from "../types/api-response.type.ts";
 
 export function buildPaginationMeta(
     currentPage: number,

@@ -51,7 +51,7 @@ export default async function StockParProduitPage() {
                                         Faire une commande
                                     </Link>
                                     <Link
-                                        href={`/product/${stock.product.id}/edit`}
+                                        href={`/src/product/${stock.product.id}/edit`}
                                         className="inline-block bg-blue-600 text-white px-3 py-1 text-center rounded hover:bg-blue-700 text-sm w-40 mx-5"
                                     >
                                         Modifier

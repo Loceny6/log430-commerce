@@ -1,5 +1,5 @@
 import {Request, Response, Router} from 'express'
-import { updateProduct } from '@/controllers/products.controller'
+import { updateProduct } from '../controllers/products.controller'
 
 const router = Router()
 router.put('/:productId',  async (req: Request, res: Response) => {

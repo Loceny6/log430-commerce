@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {Request, Response} from 'express'
-import {generateSalesReport} from '@/lib/services/report.service'
-import {successResponse, errorResponse} from '@/lib/utils/api-response.utils'
+import {generateSalesReport} from '../services/report.service.ts'
+import {successResponse, errorResponse} from '../utils/api-response.utils.ts'
 
 export const getSalesReport = async (req: Request, res: Response) => {
     const {start, end} = req.query

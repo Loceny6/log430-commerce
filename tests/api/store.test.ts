@@ -1,8 +1,12 @@
 import request from 'supertest'
-import app from '@/server'
-import * as storeService from '@/lib/services/store.service'
+import app from '../../backend/server.ts'
+import * as storeService from '../../backend/services/store.service'
+import dotenv from "dotenv";
 
-jest.mock('@/lib/services/store.service')
+dotenv.config()
+const API_TOKEN = process.env.API_TOKEN
+
+jest.mock('../../backend/services/store.service')
 
 const mockedService = storeService as jest.Mocked<typeof storeService>
 
@@ -27,7 +31,7 @@ describe('UC2 - Stock d’un magasin', () => {
         })
 
 
-        const res = await request(app).get('/api/v1/stores/1/stock?page=1&size=10')
+        const res = await request(app).get('/api/v1/stores/1/stock?page=1&size=10').set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(200)
         expect(res.body.status).toBe(200)
@@ -40,14 +44,14 @@ describe('UC2 - Stock d’un magasin', () => {
     it('retourne 404 si aucun stock trouvé', async () => {
         mockedService.getStoreStockByStoreId.mockResolvedValue({totalItems: 0, data: []})
 
-        const res = await request(app).get('/api/v1/stores/1/stock')
+        const res = await request(app).get('/api/v1/stores/1/stock').set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(404)
         expect(res.body.message).toMatch(/Aucun stock trouvé pour ce magasin./i)
     })
 
     it('retourne 400 si l’ID magasin est invalide', async () => {
-        const res = await request(app).get('/api/v1/stores/abc/stock')
+        const res = await request(app).get('/api/v1/stores/abc/stock').set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(400)
         expect(res.body.message).toMatch(/invalide/i)
@@ -56,10 +60,15 @@ describe('UC2 - Stock d’un magasin', () => {
     it('retourne 500 si le service échoue', async () => {
         mockedService.getStoreStockByStoreId.mockRejectedValue(new Error('DB error'))
 
-        const res = await request(app).get('/api/v1/stores/1/stock')
+        const res = await request(app).get('/api/v1/stores/1/stock').set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(500)
         expect(res.body.error).toMatch(/DB error/)
+    })
+    it('retourne 404 si pas autorisé', async () => {
+        const res = await request(app).get('/api/v1/stores/1/stock')
+        expect(res.status).toBe(404)
+        expect(res.body.error).toMatch(/Token invalide/)
     })
 })
 
@@ -76,7 +85,7 @@ describe('UC3 - Performances globales des magasins', () => {
         ])
         mockedService.countStores.mockResolvedValue(1)
 
-        const res = await request(app).get('/api/v1/stores/performance?page=1&size=10')
+        const res = await request(app).get('/api/v1/stores/performance?page=1&size=10').set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(200)
         expect(res.body.data[0].storeName).toBe('Magasin A')
@@ -88,9 +97,14 @@ describe('UC3 - Performances globales des magasins', () => {
         mockedService.getStorePerformances.mockRejectedValue(new Error('DB error'))
         mockedService.countStores.mockResolvedValue(0)
 
-        const res = await request(app).get('/api/v1/stores/performance?page=1&size=10')
+        const res = await request(app).get('/api/v1/stores/performance?page=1&size=10').set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(500)
         expect(res.body.error).toMatch(/DB error/i)
+    })
+    it('retourne 404 si pas autorisé', async () => {
+        const res = await request(app).get('/api/v1/stores/performance?page=1&size=10')
+        expect(res.status).toBe(404)
+        expect(res.body.error).toMatch(/Token invalide/)
     })
 })

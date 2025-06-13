@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { getSalesReport } from '@/controllers/reports.controller'
+import { getSalesReport } from '../controllers/reports.controller.ts'
 import { Request, Response } from 'express'
 const router = Router()
 

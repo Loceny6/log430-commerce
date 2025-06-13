@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma.ts'
 export async function getStoreStockByStoreId(storeId: number, skip:number, size:number) {
     const [totalItems, data] = await Promise.all([
         prisma.stock.count({ where: { storeId } }),

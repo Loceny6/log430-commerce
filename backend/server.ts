@@ -2,10 +2,10 @@ import express, {Request, Response, NextFunction} from 'express'
 import cors from 'cors'
 import swaggerUi from 'swagger-ui-express'
 import {swaggerSpec} from '@/lib/swagger.config'
-import reportsRoutes from '@/routes/reports.routes'
-import storeRoutes from '@/routes/stores.routes.ts'
+import reportsRoutes from './routes/reports.routes'
+import storeRoutes from './routes/stores.routes'
 import productRoutes from './routes/products.routes'
-import authenticateToken from "@/middlewares/auth.middleware.ts";
+import authenticateToken from "./middlewares/auth.middleware";
 
 const port = 5000
 const app = express()

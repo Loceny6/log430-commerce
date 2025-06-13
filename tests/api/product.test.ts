@@ -1,8 +1,12 @@
 import request from 'supertest'
-import app from '@/server'
-import * as productService from '@/lib/services/products.service'
+import app from '../../backend/server.ts'
+import * as productService from '../../backend/services/products.service'
+import dotenv from "dotenv";
 
-jest.mock('@/lib/services/products.service')
+dotenv.config()
+const API_TOKEN = process.env.API_TOKEN
+
+jest.mock('../../backend/services/products.service')
 
 const mockedService = productService as jest.Mocked<typeof productService>
 
@@ -26,7 +30,7 @@ describe('UC4 – Mettre à jour un produit', () => {
                 name: 'Produit modifié',
                 price: 15.99,
                 description: 'Nouveau'
-            })
+            }).set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(200)
         expect(res.body.data.name).toBe('Produit modifié')
@@ -38,13 +42,13 @@ describe('UC4 – Mettre à jour un produit', () => {
     })
 
     it('retourne 400 si aucun champ n’est fourni', async () => {
-        const res = await request(app).put('/api/v1/products/1').send({})
+        const res = await request(app).put('/api/v1/products/1').send({}).set("Authorization", `Bearer ${API_TOKEN}`);
         expect(res.status).toBe(400)
         expect(res.body.message).toMatch(/aucune donnée/i)
     })
 
     it('retourne 400 si l’ID est invalide', async () => {
-        const res = await request(app).put('/api/v1/products/abc').send({name: 'Test'})
+        const res = await request(app).put('/api/v1/products/abc').send({name: 'Test'}).set("Authorization", `Bearer ${API_TOKEN}`);
         expect(res.status).toBe(400)
         expect(res.body.message).toMatch(/id.*invalide/i)
     })
@@ -54,9 +58,14 @@ describe('UC4 – Mettre à jour un produit', () => {
 
         const res = await request(app).put('/api/v1/products/1').send({
             name: 'Erreur'
-        })
+        }).set("Authorization", `Bearer ${API_TOKEN}`);
 
         expect(res.status).toBe(500)
         expect(res.body.error).toMatch(/erreur bd/i)
+    })
+    it('retourne 404 si pas autorisé', async () => {
+        const res = await request(app).put('/api/v1/products/1');
+        expect(res.status).toBe(404)
+        expect(res.body.error).toMatch(/Token invalide/)
     })
 })

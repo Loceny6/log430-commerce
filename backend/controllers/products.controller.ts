@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Request, Response } from 'express'
-import { updateProductById } from '@/lib/services/products.service'
-import { successResponse, errorResponse } from '@/lib/utils/api-response.utils'
+import { updateProductById } from '../services/products.service'
+import { successResponse, errorResponse } from '../utils/api-response.utils'
 
 export async function updateProduct(req: Request, res: Response) {
     const path = req.originalUrl

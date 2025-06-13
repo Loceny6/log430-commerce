@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {Request, Response} from 'express'
-import {getStoreStockByStoreId, getStorePerformances, countStores} from '@/lib/services/store.service'
-import {successResponse, errorResponse} from '../lib/utils/api-response.utils'
-import {buildPaginationMeta} from "@/lib/utils/pagination.ts";
+import {getStoreStockByStoreId, getStorePerformances, countStores} from '../services/store.service'
+import {successResponse, errorResponse} from '../utils/api-response.utils'
+import {buildPaginationMeta} from "../utils/pagination";
 
 export async function getStoreStock(req: Request, res: Response) {
     const storeId = parseInt(req.params.storeId)

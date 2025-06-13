@@ -1,6 +1,6 @@
 'use server'
 import { cookies } from 'next/headers'
-import { prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma.ts'
 
 export async function loginUser(email: string, password: string): Promise<boolean> {
     const user = await prisma.user.findUnique({ where: { email } })

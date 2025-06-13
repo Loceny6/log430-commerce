@@ -9,8 +9,8 @@ import * as stockModule from "@/actions/replenishStore";
 describe("acceptRequest", () => {
     const mockRequest = {
         id: 1,
-        storeId: 10,
-        productId: 100,
+        storeId: 1,
+        productId: 1,
         quantity: 5,
         status: "PENDING",
     };
@@ -27,8 +27,8 @@ describe("acceptRequest", () => {
         await acceptRequest(mockRequest.id);
 
         expect(stockModule.replenishStore).toHaveBeenCalledWith({
-            storeId: 10,
-            items: [{ productId: 100, quantity: 5 }],
+            storeId: 1,
+            items: [{ productId: 1, quantity: 5 }],
         });
 
         expect(prisma.replenishmentRequest.update).toHaveBeenCalledWith({
