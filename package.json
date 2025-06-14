@@ -8,7 +8,7 @@
     "build:backend": "tsc",
     "start": "next start",
     "lint": "next lint",
-    "server": "ts-node-dev -r tsconfig-paths/register backend/server.ts",
+    "server": "ts-node-dev --quiet -r tsconfig-paths/register backend/server.ts",
     "studio": "prisma studio",
     "seed": "ts-node-dev --project tsconfig.seed.json prisma/seed.ts",
     "reset": "prisma migrate reset -f",
