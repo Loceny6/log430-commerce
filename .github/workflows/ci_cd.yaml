@@ -56,10 +56,10 @@ jobs:
       - name: Start backend server in background
         run: npm run server &
 
-      - name: Wait for backend
-        run: |
-          npm install -g wait-on
-          wait-on http://localhost:5000
+#      - name: Wait for backend
+#        run: |
+#          npm install -g wait-on
+#          wait-on http://localhost:5000
 
       - name: Run tests with jest
         run: npm test
