@@ -54,7 +54,7 @@ jobs:
         run: npm run seed
 
       - name: Start backend server in background
-        run: npm run server &
+        run: npm run server
 
 #      - name: Wait for backend
 #        run: |
