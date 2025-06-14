@@ -23,8 +23,11 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+
     env:
       DATABASE_URL: "postgresql://postgres:test@localhost:5433/pos_test_db?schema=public"
+      API_KEY: 'test_api_token'
+      PORT: 5000
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -48,6 +51,9 @@ jobs:
 
       - name: Seed data in Database
         run: npm run seed
+
+      - name: Launch Express Server
+        run: npm run server
 
       - name: Run tests with jest
         run: npm test
