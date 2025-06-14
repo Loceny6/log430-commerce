@@ -53,15 +53,18 @@ jobs:
       - name: Seed data in Database
         run: npm run seed
 
-      - name: Start backend server in background
-        run: npm run server
+      - name: Start backend in background
+        run: npm run server > server.log 2>&1 &
 
-#      - name: Wait for backend
-#        run: |
-#          npm install -g wait-on
-#          wait-on http://localhost:5000
+      - name: Wait for API to be ready
+        run: |
+          npm install -g wait-on
+          wait-on http://localhost:5000
 
-      - name: Run tests with jest
+      - name: Afficher les logs backend
+        run: cat server.log
+
+      - name: Run API tests
         run: npm test
 
       - name: Set image tag
