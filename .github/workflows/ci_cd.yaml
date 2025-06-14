@@ -52,8 +52,11 @@ jobs:
       - name: Seed data in Database
         run: npm run seed
 
-      - name: Launch Express Server
-        run: npm run server
+      - name: Start backend server in background
+        run: npm run server &
+
+      - name: Wait for server to be ready
+        run: sleep 5
 
       - name: Run tests with jest
         run: npm test
