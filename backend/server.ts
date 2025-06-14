@@ -6,7 +6,7 @@ import reportsRoutes from './routes/reports.routes'
 import storeRoutes from './routes/stores.routes'
 import productRoutes from './routes/products.routes'
 import authenticateToken from "./middlewares/auth.middleware";
-
+import fs from 'fs';
 const port = 5000
 const app = express()
 
@@ -21,7 +21,7 @@ app.use('/api/v1', (req: Request, res: Response, next: NextFunction) => {
 
 // Swagger
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
-
+fs.writeFileSync('swagger.yaml', JSON.stringify(swaggerSpec, null, 2));
 //les autres routes
 app.use('/api/v1/reports', reportsRoutes)
 app.use('/api/v1/stores', storeRoutes)

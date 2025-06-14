@@ -55,7 +55,7 @@ async function main() {
                 name,
                 adresse: `123 adresse ${name}`,
                 headOfficeId: headOffice.id,
-                type: name == 'Centre Logistique' ? 'LOGISTICS' : 'LOGISTICS'
+                type: name == 'Centre Logistique' ? 'LOGISTICS' : 'REGULAR'
             }
         })
     ));

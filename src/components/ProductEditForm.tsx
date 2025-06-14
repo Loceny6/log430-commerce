@@ -35,13 +35,13 @@ export default function ProductEditForm({ initialProduct }: Props) {
             description,
         });
 
-        if (result.success) {
+        if (result?.success) {
             setSuccess(true);
             setEditing(false);
             setTimeout(() => setSuccess(false), 3000);
             handleReset()
         } else {
-            alert('Erreur : ' + result.error);
+            alert('Erreur : ' + result?.error);
         }
     };
 

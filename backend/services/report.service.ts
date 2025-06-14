@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma.ts'
+import { prisma } from '@/lib/prisma'
 
 export async function generateSalesReport(start: Date, end: Date) {
     const sales = await prisma.sale.findMany({

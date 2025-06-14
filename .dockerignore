@@ -1,7 +1,8 @@
 node_modules
 tests
 .idea
-docs
+docs/adr
+docs/architecture_4plus1
 .git
 eslint.config.mjs
 .github

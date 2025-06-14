@@ -6,6 +6,8 @@ Ce projet est un système de gestion multi magasin développé avec :
 * TypeScript comme langage de programmation
 *  PostgreSQL comme base de données
 
+Le projet expose également des endpoints API REST via un serveur **Express.js** séparé du frontend Next.js (backend).
+
 ---
 
 ## Structure du projet
@@ -14,17 +16,30 @@ Ce projet est un système de gestion multi magasin développé avec :
 log430-commerce/
 ├── .github/                    # Workflows GitHub Actions (CI/CD)
 │   └── workflows/
+├──backend/
+│    ├── controllers/           # Définition de la logique metier
+│    ├── middlewares/           # Définition des middlewares comme les autorisations
+│    ├── routes/                # Définition des routes REST
+│    ├── services/              # Les services metiers (product.service, store.service, etc.)
+│    ├── types/                 # Définition de certains types
+│    ├── utils/                 # Définition des fonctions utilitaires
+│    ├── server.ts              # Entrée principale du serveur Express
+│    └── Dockerfile             # Image du backend API
 ├── docs/                       # Tests unitaires Jest
 │   ├── adr/                    # Fonctions utilitaires
-│   └── architecture_4plus1/    # Diagramme UML (4+1)
+│   ├── architecture_4plus1/    # Diagramme UML (4+1)
+│   └── swagger/                # Pour la documentation swagger
 ├── prisma/                     # Schéma et migrations Prisma
 ├── public/                     # Pour tout ce qui est static (image, logo, etc.)
 ├── src/                        # Code source principal
 │   ├── actions/                # Menus CLI (interface utilisateur)
 │   ├── app/                    # les pages routes APP (Next.js)
 │   ├── components/             # les composants réutilisables
-│   └── lib/                    # Fichiers utilitaires (Prisma)
+│   └── lib/                    # Fichiers utilitaires (Prisma, et Swagger config)
 ├── tests/                      # Tests unitaires avec Jest
+│   ├── collections/            # les collections de requêtes (Postman)
+│   ├── api/                    # les tests des endpoints api
+│   ├── frontend/               # les tests des logiques webservice de l'application
 │   └── __mocks__/              # les mocks
 ├── .env                        # Variables d’environnement
 ├── docker-compose.yml          # Configuration Docker multi-services
@@ -102,9 +117,23 @@ npm run generate
 
 
 ---
-## Lancement de l'application
-Il existe deux façons de lancer l'application
-### 1. Lancement en développement
+## Lancement de l'application (frontend et backend)
+Il existe deux façons de lancer l'application 
+
+### 1. Lancement avec Docker Compose (récommandé)
+
+Démarrer les services :
+
+```bash
+docker compose up --build -d
+```
+Arrêter les services et supprimer les containers
+
+```bash
+docker compose down
+```
+---
+### 2. Lancement en développement
 * créer une base de données postgres avec docker
 ````bash
 docker run --name my_db -e POSTGRES_USER=db_username -e POSTGRES_PASSWORD=db_password -e POSTGRES_DB=db_name -p 5432:5432 -d postgres
@@ -120,33 +149,35 @@ npm run push
 ```bash
 npm run seed
 ```
-* Lancer l'application
+* Lancer le frontend
 ```bash
 npm run dev
 ```
-
-### 2. Lancement avec Docker Compose
-
-Démarrer les services :
-
+* Lancer le backend
 ```bash
-docker compose up --build -d
+npm run server
 ```
-Arrêter les services et supprimer les containers
+> Pour tous les types de lancement, le frontend sera accessible via l'adresse : http://localhost:3000 ou http://ip_machine:3000 et le backend http://localhost:5000
 
-```bash
-docker compose down
-```
-> Pour tous les types de lancement, l'application sera accessible via l'adresse : http://localhost:3000 ou http://ip_machine:3000
+## Description des endpoints
+
+Les endpoints sont décrit dans des fichiers ``.yaml`` dans le dossier [swagger](docs/swagger)
+
+Chaque fichier correspond à un endpoint spécifique et un fichier pour les composants communs comme la pagination
+
 ---
 ## Tests
-
-Les tests sont implémentés à l’aide de **[Jest](https://jestjs.io/)** pour valider les services et la logique métier indépendamment de l’interface Web.
-
+Il existe deux types de texts : Les unitaires réalisés avec **[Jest](https://jestjs.io/)** et les tests d'API réalisés avec **Postman** et **Swagger**
+### Tests unitaires
+Les tests sont implémentés à l’aide de Jest pour valider les services et la logique métier.
 Lancer le test
 ```bash
 npm test
 ```
+### Tests API
+Les tests API, indépendamment des tests unitaires, peuvent se faire via Postman ou Swagger
+
+
 ---
 ## Analyse de code avec ESLint
 
@@ -180,26 +211,4 @@ Assurez-vous d'avoir configuré vos identifiants Docker Hub dans GitHub secrets:
 
 #### image des résultats d'exécution du pipeline
   ![alt text](/public/workflow_success_image.png)
-
-#### Bonnes pratiques Docker
-
-Veillez à inclure un fichier `.dockerignore` à la racine pour optimiser la taille de l'image Docker.
-Voici un exemple recommandé :
-
-```
-node_modules
-tests
-.idea
-docs
-eslint.config.mjs
-.github
-.next
-Dockerfile
-.dockerignore
-.env*
-*.log
-.git
-```
-
-Cela évite de copier des fichiers inutiles dans l'image Docker finale (pour la production) afin de réduire la taille de l’image.
 

@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build:frontend": "next build",
+    "build:backend": "tsc",
     "start": "next start",
     "lint": "next lint",
     "server": "ts-node-dev -r tsconfig-paths/register backend/server.ts",

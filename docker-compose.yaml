@@ -25,9 +25,27 @@ services:
       NODE_ENV: production
     depends_on:
       - database
+      - server
     ports:
       - "3000:3000"
 
+  server:
+    build:
+        context: .
+        dockerfile: backend/Dockerfile
+    container_name: server
+    ports:
+      - "5000:5000"
+    depends_on:
+      - database
+    environment:
+      DATABASE_URL: "postgresql://${DB_USER}:${DB_PASSWORD}@database:5432/${DB_NAME}?schema=public"
+      API_TOKEN: "${API_TOKEN}"
+    command: >
+        sh -c "
+          npx prisma migrate deploy &&
+          npm run server
+        "
 
 volumes:
   db_data:
