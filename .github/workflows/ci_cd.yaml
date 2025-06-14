@@ -54,15 +54,10 @@ jobs:
         run: npm run seed
 
       - name: Start backend in background
-        run: npm run server > server.log 2>&1 &
+        run: npm run server &
 
-      - name: Wait for API to be ready
-        run: |
-          npm install -g wait-on
-          wait-on http://localhost:5000
-
-      - name: Afficher les logs backend
-        run: cat server.log
+      - name: Attendre que le serveur démarre
+        run: sleep 15
 
       - name: Run API tests
         run: npm test
