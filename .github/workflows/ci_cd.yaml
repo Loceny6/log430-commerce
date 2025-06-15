@@ -6,34 +6,9 @@ on:
     branches: [main]
 
 jobs:
-  setup:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Set up NodeJS
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Installer les dépendances
-        run: npm install
-
-  start-server:
-    needs: setup
-    runs-on: ubuntu-latest
-    steps:
-      - name: Démarrer le serveur
-        run: npm run server &
-    env:
-      DATABASE_URL: "postgresql://postgres:test@localhost:5433/pos_test_db?schema=public"
-      API_KEY: 'test_api_token'
-      PORT: '5000'
-
   lint-test-build-publish:
-    needs: start-server
     runs-on: ubuntu-latest
+
     services:
       postgres:
         image: postgres:15
@@ -55,7 +30,16 @@ jobs:
       PORT: '5000'
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
 
+      - name: Set up NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
 
       - name: Lint with eslint
         run: npm run lint .
@@ -70,10 +54,15 @@ jobs:
         run: npm run seed
 
       - name: Start backend in background
-        run: npm run server &
+        run: | 
+          npm run server &
+          sleep 15
+          
+        
+        
 
       - name: Attendre que le serveur démarre
-        run: sleep 15
+        run: sleep 1
 
       - name: Run API tests
         run: npm test
