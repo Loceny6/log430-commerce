@@ -56,7 +56,7 @@ jobs:
       - name: Start backend in background
         run: npm run server & sleep 10
 
-      - name: Run API tests
+      - name: Run tests
         run: npm test
 
       - name: Set image tag
