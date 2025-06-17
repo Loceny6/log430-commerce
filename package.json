@@ -23,6 +23,7 @@
     "date-fns": "^4.1.0",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "express-request-id": "^3.0.0",
     "next": "15.3.2",
     "prisma": "^6.8.2",
     "prom-client": "^15.1.3",
