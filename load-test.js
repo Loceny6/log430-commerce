@@ -2,6 +2,9 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 export let options = {
+    http: {
+    timeout: '5s',
+  },
     stages: [
         { duration: '30s', target: 500 },
         { duration: '30s', target: 750 },
@@ -16,7 +19,7 @@ export let options = {
     },
 };
 
-const BASE_URL = 'http://localhost:5000/api/v1';
+const BASE_URL = 'http://localhost:8080/api/v1';
 const  headers = {
         'Content-Type': 'application/json',
         Authorization: `Bearer log430locenyapitoken123`

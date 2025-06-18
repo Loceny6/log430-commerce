@@ -31,7 +31,7 @@ app.use('/api/v1/reports', reportsRoutes)
 app.use('/api/v1/stores', storeRoutes)
 app.use('/api/v1/products', productRoutes)
 
-app.listen(port, () => {
+app.listen(app.listen(process.env.PORT ?? 5000), () => {
     console.log(`API backend running at http://localhost:${port}`)
 })
 export default app
