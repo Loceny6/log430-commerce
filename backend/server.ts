@@ -11,7 +11,7 @@ import { loggerMiddleware } from './middlewares/logger.middleware';
 import { metricsHandler, metricsMiddleware } from './middlewares/metrics.middleware';
 import requestId from 'express-request-id';
 
-const port = 5001
+const port = 5000
 const app = express()
 
 app.use(express.json())
@@ -26,7 +26,6 @@ app.use('/api/v1', (req, res, next) => {authenticateToken(req, res, next)})
 
 // Swagger
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
-fs.writeFileSync('swagger.yaml', JSON.stringify(swaggerSpec, null, 2));
 //les autres routes
 app.use('/api/v1/reports', reportsRoutes)
 app.use('/api/v1/stores', storeRoutes)
