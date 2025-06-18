@@ -1,5 +1,4 @@
-import express, {Request, Response, NextFunction} from 'express'
-import client from 'prom-client';
+import express from 'express'
 import cors from 'cors'
 import swaggerUi from 'swagger-ui-express'
 import {swaggerSpec} from '@/lib/swagger.config'
@@ -8,46 +7,22 @@ import storeRoutes from './routes/stores.routes'
 import productRoutes from './routes/products.routes'
 import authenticateToken from "./middlewares/auth.middleware";
 import fs from 'fs';
-const port = 5000
+import { loggerMiddleware } from './middlewares/logger.middleware';
+import { metricsHandler, metricsMiddleware } from './middlewares/metrics.middleware';
+import requestId from 'express-request-id';
+
+const port = 5001
 const app = express()
-const register = new client.Registry();
 
 app.use(express.json())
+// app.use(requestId);
+app.use(loggerMiddleware);
+app.use(metricsMiddleware);
 
-// Collecte des métriques par défaut (CPU, mémoire, etc.)
-client.collectDefaultMetrics({ register });
+app.get('/metrics', metricsHandler);
+app.use(cors({origin: 'http://localhost:3000'}))
 
-// Exemple de compteur personnalisé
-const httpRequestCounter = new client.Counter({
-    name: 'http_requests_total',
-    help: 'Nombre total de requêtes HTTP',
-    labelNames: ['method', 'route', 'status_code'],
-});
-register.registerMetric(httpRequestCounter);
-
-app.use((req, res, next) => {
-    res.on('finish', () => {
-        httpRequestCounter.inc({
-            method: req.method,
-            route: req.path,
-            status_code: res.statusCode,
-        });
-    });
-    next();
-});
-
-app.get('/metrics', async (req, res) => {
-    res.set('Content-Type', register.contentType);
-    res.end(await register.metrics());
-});
-
-app.use(cors({
-    origin: 'http://localhost:3000', // autorise les appels depuis le frontend
-}))
-
-app.use('/api/v1', (req: Request, res: Response, next: NextFunction) => {
-    authenticateToken(req, res, next)
-})
+app.use('/api/v1', (req, res, next) => {authenticateToken(req, res, next)})
 
 // Swagger
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
