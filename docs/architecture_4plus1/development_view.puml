@@ -1,5 +1,6 @@
 @startuml
-package "app" {
+package "log430-commerce"{
+  package "app" {
     [page.tsx] as p1
     [layout.tsx]
     [globals.css]
@@ -16,9 +17,21 @@ package "actions" {
   [createReplenishmentRequest.ts]
 }
 }
-
+package "docs" {
+  package "adr"{
+    ['*.md]
+  }
+  package architecture_4plus1{
+    ['*.puml]
+  }
+  package swagger{
+    ['*.md]
+  }
+}
 package "lib" {
   [prisma.ts]
+  [redis.ts]
+  [swagger.config.ts]
 }
 
 package "components" {
@@ -29,11 +42,48 @@ package "tests" {
     package "__mocks__" {
     [prisma.ts] as prismaTest
     }
+    package "collections" {
+      [postman.collection.json]
+    }
+
+    package "api"{
+    }
+    
+    package "frontend"{
+    }
+    
+    package "performance"{
+      [load-test.js]
+    }
   ['*.test.ts]
 }
 
 package "prisma" {
     [schema.prisma]
     [seed.ts]
+}
+
+package "backend/"{
+  package "controllers/"{
+    [/*.controller.ts]
+  }
+  package "middlewares/"{
+        [/*.middleware.ts]
+  }
+  package "routes/" {
+    [/*.route.ts]
+  }
+  package "services/" {
+     [`*.service.ts]
+  }
+  package "types/"
+  package "utils/"
+  [server.ts]
+  }
+
+  [Dockerfile]
+  [docker-compose.yaml]
+  [nginx.conf]
+  [prometheus.yaml]
 }
 @enduml
