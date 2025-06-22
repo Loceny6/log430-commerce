@@ -1,8 +1,8 @@
 import {IStoreRepository} from "@/domains/store/store.repository.ts";
 
 export async function getStoreStocksByStoreId(storeId: number, skip: number,
-                                             size: number, repo: IStoreRepository) {
+                                              size: number, repo: IStoreRepository) {
     const data = await repo.findStoreStocksByStoreId(storeId, skip, size)
-    const totalItems = await repo.countByStoreId(storeId)
+    const totalItems = await repo.countStoresByStype("REGULAR")
     return {totalItems, data}
 }

@@ -16,4 +16,12 @@ export class Store {
     if (data.adresse !== undefined) this.adresse = data.adresse
     if (data.type !== undefined) this.type = data.type
   }
+
+}
+export interface StorePerformance {
+  storeId: number,
+  storeName:string,
+  totalSales:number,
+  totalRevenue:number,
+  totalStock:number,
 }

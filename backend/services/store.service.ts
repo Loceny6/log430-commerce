@@ -35,7 +35,7 @@ export async function getStorePerformances(skip: number, size: number) {
         },
     })
 
-    return stores.map((store) => {
+    const cou = stores.map((store) => {
         const totalSales = store.sales.length
         const totalRevenue = store.sales.reduce((acc, sale) => acc + sale.total, 0)
         const totalStock = store.stocks.reduce((acc, stock) => acc + stock.quantity, 0)
