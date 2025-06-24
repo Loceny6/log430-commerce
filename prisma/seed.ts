@@ -17,7 +17,7 @@ async function getRandomUsers(count: number) {
     }));
 }
 
-async function main() {
+ export default async function main() {
     console.log('Suppression des anciennes données...');
     await prisma.$transaction([
         prisma.return.deleteMany(),

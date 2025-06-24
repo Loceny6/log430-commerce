@@ -7,7 +7,7 @@ done
 
 echo "Running Prisma commands..."
 npm run generate
-npx prisma migrate deploy
+npx prismaClient migrate deploy
 npm run seed
 
 echo "Starting app..."

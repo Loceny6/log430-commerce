@@ -12,8 +12,8 @@ export default function authenticateToken(req: Request, res: Response, next: Nex
     const token = authHeader?.split(' ')[1]
 
     if (!token || token !== VALID_TOKEN) {
-        return res.status(404).json(errorResponse(req.originalUrl, "Vous devez avoir un token valide pour exécuté cette requête",
-            404, "Non autorisé : Token invalide ou manquant."))
+        return res.status(401).json(errorResponse(req.originalUrl, "Vous devez avoir un token valide pour exécuté cette requête",
+            401, "Non autorisé : Token invalide ou manquant."))
     }
 
     next()

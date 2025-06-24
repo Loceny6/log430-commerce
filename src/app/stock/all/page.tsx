@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { prisma } from '@/lib/prisma'
+import { prismaClient } from '@/infrastructure/prisma/prisma-client.ts'
 import Link from 'next/link'
 import {cookies} from "next/headers";
 
@@ -9,7 +9,7 @@ export default async function StockParProduitPage() {
     const cookiesStore = await cookies()
     const storeId = cookiesStore.get('storeId')?.value
 
-    const logisticCenter = await prisma.store.findFirst({
+    const logisticCenter = await prismaClient.store.findFirst({
         where: { type: 'LOGISTICS' },
         include: {
             stocks: {

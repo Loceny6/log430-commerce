@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { acceptRequest, rejectRequest } from '@/actions/handleRequest';
+import { acceptRequest, rejectRequest } from '@/app/actions/handleRequest';
 
 type Request = {
     id: number;

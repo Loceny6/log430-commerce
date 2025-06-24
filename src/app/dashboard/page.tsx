@@ -1,10 +1,10 @@
-import { prisma } from '@/lib/prisma'
+import { prismaClient } from '@/infrastructure/prisma/prisma-client.ts'
 import DashboardClient from './DashboardClient'
-// import {Product, Sale, SaleItem, Stock, Store} from "@prisma/client";
+// import {Product, Sale, SaleItem, Stock, Store} from "@prismaClient/client";
 
 export default async function DashboardPage() {
 
-    const stores = await prisma.store.findMany({
+    const stores = await prismaClient.store.findMany({
         include: {
             sales: {
                 include: {

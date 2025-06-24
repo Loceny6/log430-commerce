@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { prismaClient } from '@/infrastructure/prisma/prisma-client.ts';
 import ProductEditForm from "@/components/ProductEditForm";
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 export default async function EditProductPage({ params }: Props) {
     console.log(params)
 
-    const product = await prisma.product.findUnique({
+    const product = await prismaClient.product.findUnique({
         where: { id: Number(params.id) },
     });
 

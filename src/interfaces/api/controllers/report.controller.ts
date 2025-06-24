@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Request, Response } from "express";
 import { generateSalesReport } from "@/application/report/generate-sales-report";
-import { PrismaSaleRepository } from "@/infrastructure/repositories/prisma-sale.repository";
+import { PrismaSaleRepository } from "@/infrastructure/prisma/prisma-sale.repository.ts";
 import { successResponse, errorResponse } from "../utils/api-response.utils";
 
 const repo = new PrismaSaleRepository();

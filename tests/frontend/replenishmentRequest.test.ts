@@ -1,4 +1,4 @@
-jest.mock("@/lib/prisma");
+jest.mock("@/infrastructure/prisma/prisma-client.ts");
 
 jest.mock('next/headers', () => ({
     cookies: jest.fn(() => ({
@@ -6,8 +6,8 @@ jest.mock('next/headers', () => ({
     })),
 }));
 
-import { prisma } from "@/lib/prisma";
-import { createReplenishmentRequest } from "@/actions/createReplenishmentRequest";
+import { prismaClient } from "@/infrastructure/prisma/prisma-client";
+import { createReplenishmentRequest } from "@/app/actions/createReplenishmentRequest";
 
 describe("createReplenishmentRequest", () => {
     const mockProduct = { id: 1, name: "Produit A", price: 10 };
@@ -18,9 +18,9 @@ describe("createReplenishmentRequest", () => {
     });
 
     it("crée une demande valide", async () => {
-        (prisma.product.findUnique as jest.Mock).mockResolvedValue(mockProduct);
-        (prisma.store.findUnique as jest.Mock).mockResolvedValue(mockStore);
-        (prisma.replenishmentRequest.create as jest.Mock).mockResolvedValue({
+        (prismaClient.product.findUnique as jest.Mock).mockResolvedValue(mockProduct);
+        (prismaClient.store.findUnique as jest.Mock).mockResolvedValue(mockStore);
+        (prismaClient.replenishmentRequest.create as jest.Mock).mockResolvedValue({
             id: 1,
             storeId: 1,
             productId: 1,
@@ -38,13 +38,13 @@ describe("createReplenishmentRequest", () => {
     });
 
     it("rejette si produit introuvable", async () => {
-        (prisma.product.findUnique as jest.Mock).mockResolvedValue(null);
+        (prismaClient.product.findUnique as jest.Mock).mockResolvedValue(null);
         await expect(createReplenishmentRequest(999, 5, 1)).rejects.toThrow("Produit introuvable");
     });
 
     it("rejette si magasin introuvable", async () => {
-        (prisma.product.findUnique as jest.Mock).mockResolvedValue(mockProduct);
-        (prisma.store.findUnique as jest.Mock).mockResolvedValue(null);
+        (prismaClient.product.findUnique as jest.Mock).mockResolvedValue(mockProduct);
+        (prismaClient.store.findUnique as jest.Mock).mockResolvedValue(null);
         await expect(createReplenishmentRequest(1, 5, 999)).rejects.toThrow("Magasin introuvable");
     });
 });

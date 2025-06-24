@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import {createReplenishmentRequest} from "@/actions/createReplenishmentRequest"
+import {createReplenishmentRequest} from "@/app/actions/createReplenishmentRequest"
 import { useRouter } from 'next/navigation'
 
 type Props = {

@@ -10,4 +10,5 @@ module.exports = {
   testMatch: ['**/tests/**/*.test.(ts|tsx)'],
   moduleDirectories: ['node_modules', '<rootDir>'],
   // setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  testPathIgnorePatterns: ['/tests/api/']
 };

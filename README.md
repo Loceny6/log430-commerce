@@ -30,7 +30,7 @@ log430-commerce/
 │   ├── adr/                   # Décisions d’architecture (ADR)
 │   ├── architecture_4plus1/   # Diagrammes UML (4+1)
 │   └── swagger/               # Documentation Swagger (OpenAPI)
-├── prisma/                    # Schéma et migrations Prisma
+├── prismaClient/                    # Schéma et migrations Prisma
 ├── public/                    # Fichiers statiques (images, logos, etc.)
 ├── src/
 │   ├── actions/               # Actions serveur Next.js
@@ -104,7 +104,7 @@ DB_PASSWORD="db_password"
 DATABASE_URL="postgresql://db_username:db_password@localhost:5432/db_name?schema=public"
 API_TOKEN=your_bearer_api_token
 ````
-1. Générer le client prisma
+1. Générer le client prismaClient
 ```bash
 npm run generate
 ``` 

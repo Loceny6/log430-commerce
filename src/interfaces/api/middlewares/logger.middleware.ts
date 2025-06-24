@@ -12,21 +12,14 @@ const logger = pino({
   },
 });
 
-// Middleware pino-http avec typage strict
 const options: Options<IncomingMessage, ServerResponse<IncomingMessage>> = {
   logger,
   customLogLevel: (req, res, err?: Error) => {
-    console.log(res.statusCode);
-    if (res.statusCode >= 500 || (err && err instanceof Error)) return "error";
+    if (res.statusCode >= 500 || err) return "error";
     if (res.statusCode >= 400) return "warn";
     return "info";
   },
 
-  customSuccessMessage: (req, res) =>
-    `${req.method} ${req.url} -> ${res.statusCode}`,
-
-  customErrorMessage: (req, res, error) =>
-    `${req.method} ${req.url} -> ${res.statusCode} | ${error.message}`,
   serializers: {
     req(req) {
       return {
@@ -39,6 +32,7 @@ const options: Options<IncomingMessage, ServerResponse<IncomingMessage>> = {
     res(res) {
       return {
         statusCode: res.statusCode,
+        message: res.message,
       };
     },
   },

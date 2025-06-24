@@ -6,6 +6,6 @@ export interface IStoreRepository {
   update(data: { storeId: number; name?: string; adresse?: string; type?: string }): Promise<Store>
   findById(storeId: number): Promise<Store | null>
   findStoreStocksByStoreId(storeId: number, skip:number, itemsByPage:number): Promise<Stock[]>
-  countStoresByStype(type: StoreType):Promise<number>
+  countStoresByType(type: StoreType):Promise<number>
   getStoresPerformance(skip: number, size: number): Promise<StorePerformance[]>
 }

@@ -41,7 +41,7 @@ Le système sera développé avec Next.js, qui offre à la fois :
 
     - ``actions/`` pour les fonctions serveur exposées ou appelées depuis les routes
 
-    - ``lib/`` pour les fonctions partagées et l’accès aux données (prisma.ts)
+    - ``lib/`` pour les fonctions partagées et l’accès aux données (prisma-client.ts)
 
 * Les composants sont clairement séparés :
 

@@ -1,7 +1,7 @@
-jest.mock("@/lib/prisma");
+jest.mock("@/infrastructure/prisma/prisma-client");
 
-import { updateProduct } from "@/actions/updateProduct";
-import { prisma } from "@/lib/prisma";
+import { updateProduct } from "@/app/actions/updateProduct";
+import { prismaClient } from "@/infrastructure/prisma/prisma-client";
 
 describe("updateProduct", () => {
     beforeEach(() => {
@@ -16,7 +16,7 @@ describe("updateProduct", () => {
             description: "Nouveau",
         };
 
-        (prisma.product.update as jest.Mock).mockResolvedValue(mockUpdatedProduct);
+        (prismaClient.product.update as jest.Mock).mockResolvedValue(mockUpdatedProduct);
 
         const result = await updateProduct({
             productId: 1,
@@ -25,7 +25,7 @@ describe("updateProduct", () => {
             description: "Nouveau",
         });
 
-        expect(prisma.product.update).toHaveBeenCalledWith({
+        expect(prismaClient.product.update).toHaveBeenCalledWith({
             where: { id: 1 },
             data: {
                 name: "Produit Modifié",
@@ -48,7 +48,7 @@ describe("updateProduct", () => {
             description: null,
         };
 
-        (prisma.product.update as jest.Mock).mockResolvedValue(mockUpdatedProduct);
+        (prismaClient.product.update as jest.Mock).mockResolvedValue(mockUpdatedProduct);
 
         const result = await updateProduct({
             productId: 2,
@@ -56,7 +56,7 @@ describe("updateProduct", () => {
             price: 50,
         });
 
-        expect(prisma.product.update).toHaveBeenCalledWith({
+        expect(prismaClient.product.update).toHaveBeenCalledWith({
             where: { id: 2 },
             data: {
                 name: "Produit Modifié",
@@ -68,7 +68,7 @@ describe("updateProduct", () => {
     });
 
     it("retourne une erreur si la mise à jour échoue", async () => {
-        (prisma.product.update as jest.Mock).mockRejectedValue(new Error("Échec"));
+        (prismaClient.product.update as jest.Mock).mockRejectedValue(new Error("Échec"));
 
         const result = await updateProduct({
             productId: 99,

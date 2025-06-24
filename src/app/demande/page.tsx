@@ -1,8 +1,8 @@
-import { prisma } from '@/lib/prisma.ts';
+import { prismaClient } from '@/infrastructure/prisma/prisma-client.ts';
 import ReplenishmentRequestsTable from '@/components/ReplenishmentRequestsTable.tsx';
 
 export default async function ReplenishmentRequestsPage() {
-    const requests = await prisma.replenishmentRequest.findMany({
+    const requests = await prismaClient.replenishmentRequest.findMany({
         where: { status: 'PENDING' },
         include: {
             product: true,
@@ -10,19 +10,19 @@ export default async function ReplenishmentRequestsPage() {
         },
     });
 
-    const logisticStore = await prisma.store.findFirst({
+    const logisticStore = await prismaClient.store.findFirst({
         where: { type: 'LOGISTICS' },
     });
 
-    const logisticStockMap = await prisma.stock.findMany({
+    const logisticStockMap = await prismaClient.stock.findMany({
         where: { storeId: logisticStore?.id },
     });
 
-    // const stockMap = await prisma.stock.findMany({
+    // const stockMap = await prismaClient.stock.findMany({
     //     where: { storeId: logisticStore?.id },
     // });
 
-    const storeStockMap = await prisma.stock.findMany();
+    const storeStockMap = await prismaClient.stock.findMany();
 
     const requestsWithStock = requests.map((r) => {
         const availableInLogistics =

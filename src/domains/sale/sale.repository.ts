@@ -1,5 +1,5 @@
-import { SaleSummary } from "./sale.entity";
+import {Sale} from "@/domains/sale/sale.entity.ts";
 
 export interface ISaleRepository {
-  getSalesSummary(from: Date, to: Date): Promise<SaleSummary>;
+  getSalesBetween(from: Date, to: Date): Promise<Sale[]>;
 }

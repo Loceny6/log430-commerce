@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma'
+import { prismaClient } from '@/infrastructure/prisma/prisma-client.ts'
 import CommandeClient from './ProductCommand'
 import {notFound} from "next/navigation";
 
@@ -15,8 +15,8 @@ export default async function CommandePage({ params }: Props) {
     const productId = parseInt(params.productId)
     if (isNaN(storeId) || isNaN(productId)) return notFound()
 
-    const store = await prisma.store.findUnique({ where: { id: storeId } })
-    const product = await prisma.product.findUnique({ where: { id: productId } })
+    const store = await prismaClient.store.findUnique({ where: { id: storeId } })
+    const product = await prismaClient.product.findUnique({ where: { id: productId } })
 
     if (!store || !product) return notFound()
 

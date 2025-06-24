@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Request, Response, NextFunction } from "express";
-import redis from "@/lib/redis";
+import redisClient from "@/infrastructure/redis/redis-client.ts";
 const cacheEnabled = process.env.CACHE_ENABLED === "true";
 export function cache(keyGenerator: (req: Request) => string, expiration = 60) {
   return async (req: Request, res: Response, next: NextFunction) => {
@@ -8,7 +9,7 @@ export function cache(keyGenerator: (req: Request) => string, expiration = 60) {
     }
     const key = keyGenerator(req);
     try {
-      const cached = await redis.get(key);
+      const cached = await redisClient.get(key);
       if (cached) {
         res.status(200).json(JSON.parse(cached));
         return;
@@ -16,7 +17,7 @@ export function cache(keyGenerator: (req: Request) => string, expiration = 60) {
 
       const originalJson = res.json.bind(res);
       res.json = (body: any): Response => {
-        redis
+        redisClient
           .set(key, JSON.stringify(body), { EX: expiration })
           .catch(console.error);
         return originalJson(body);

@@ -1,6 +1,8 @@
+import {CreateProductInput, UpdateProductInput} from "@/application/product/dtos/product-input.ts";
+
 export class Product {
   constructor(
-    public readonly id: number | null,
+    public id: number | null,
     public name: string,
     public description: string | null,
     public category: string | null,
@@ -9,34 +11,25 @@ export class Product {
     public updatedAt?: Date
   ) {}
 
-  static create({
-    name,
-    description,
-    category,
-    price
-  }: {
-    name: string
-    description?: string
-    category?: string
-    price: number
-  }): Product {
+  static create(
+   data:CreateProductInput): Product {
     return new Product(
       null,
-      name,
-      description ?? null,
-      category ?? null,
-      price,
+      data.name,
+      data.description ?? null,
+      data.category ?? null,
+      data.price,
       new Date(),
       new Date()
     )
   }
-  
 
-  update(data: Partial<Omit<Product, 'id' | 'update'>>): void {
+   update(data: UpdateProductInput): void {
     if (data.name !== undefined) this.name = data.name
     if (data.description !== undefined) this.description = data.description
     if (data.category !== undefined) this.category = data.category
     if (data.price !== undefined) this.price = data.price
     if (data.updatedAt !== undefined) this.updatedAt = data.updatedAt
   }
+
 }

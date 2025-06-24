@@ -10,7 +10,7 @@ jest.mock('../../backend/services/products.service')
 
 const mockedService = productService as jest.Mocked<typeof productService>
 
-describe('UC4 – Mettre à jour un produit', () => {
+describe('Mettre à jour un produit', () => {
     it('met à jour un produit avec succès', async () => {
         mockedService.updateProductById.mockResolvedValue(
             {
