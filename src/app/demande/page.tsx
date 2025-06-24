@@ -1,5 +1,5 @@
 import { prismaClient } from '@/infrastructure/prisma/prisma-client.ts';
-import ReplenishmentRequestsTable from '@/components/ReplenishmentRequestsTable.tsx';
+import ReplenishmentRequestsTable from '@/app/components/ReplenishmentRequestsTable.tsx';
 
 export default async function ReplenishmentRequestsPage() {
     const requests = await prismaClient.replenishmentRequest.findMany({

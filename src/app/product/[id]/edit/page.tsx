@@ -1,5 +1,5 @@
 import { prismaClient } from '@/infrastructure/prisma/prisma-client.ts';
-import ProductEditForm from "@/components/ProductEditForm";
+import ProductEditForm from "@/app/components/ProductEditForm";
 
 type Props = {
     params: {

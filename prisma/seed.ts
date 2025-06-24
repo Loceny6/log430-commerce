@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {PrismaClient, UserRole, PaymentMethod} from '@prisma/client';
 import axios from 'axios';
 

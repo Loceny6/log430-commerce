@@ -24,8 +24,6 @@ export default async function HomePage() {
             <div className="grid grid-col-2 space-y-2">
                 <Link href="/reports" className="block bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600">Générer un rapport de ventes (UC1)</Link>
                 <Link href="/stock/all" className="block bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">Voir tous les stocks</Link>
-                <Link href="/produits" className="block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">📦 Voir les produits</Link>
-                <Link href="/magasins" className="block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Voir les magasins</Link>
                 <Link href="/demande" className="block bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Voir les demandes de réapprovisionnement</Link>
             </div>
         </main>
